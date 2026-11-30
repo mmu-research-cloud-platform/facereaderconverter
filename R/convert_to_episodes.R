@@ -312,8 +312,9 @@ convert_to_episodes <- function(
       start_frame <- rep(NA_integer_, .N)
       start_row <- rep(NA_integer_, .N)
       if (length(hit) > 0L) {
+        k <- lag_k(fps_row[1L])
         for (hit_idx in hit) {
-          window <- seq.int(max(1L, hit_idx - lag_k(fps_row[1L])), hit_idx)
+          window <- seq.int(max(1L, hit_idx - k), hit_idx)
           valid <- window[!is.na(value[window])]
           if (length(valid) > 0L) {
             min_idx <- valid[[which.min(value[valid])]]
